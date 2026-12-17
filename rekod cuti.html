@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL Baling • Sistem Rekod &amp; Tempahan Cuti Staff Farmasi Pesakit Luar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-ambient">
+    <div class="app-shell">
+      <!-- Top Editorial Header -->
+      <header class="site-header" id="siteHeader">
+        <div class="header-left">
+          <button type="button" class="brand-lockup" data-nav="utama" aria-label="Utama FPL Baling">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">FPL Baling<span class="brand-dot">.</span></span>
+              <span class="brand-sub">Farmasi Pesakit Luar</span>
+            </span>
+          </button>
+        </div>
+
+        <nav class="primary-nav" aria-label="Navigasi Utama">
+          <button type="button" class="nav-link is-active" data-nav="utama">Utama</button>
+          <button type="button" class="nav-link" data-nav="tempah">Tempah Cuti</button>
+          <button type="button" class="nav-link" data-nav="kalendar">Kalendar</button>
+          <button type="button" class="nav-link" data-nav="rekod">Rekod Staff</button>
+          <button type="button" class="nav-link" data-nav="kelulusan">
+            Kelulusan
+            <span class="nav-badge" id="navPendingBadge">0</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="openSearchBtn" title="Carian Pantas (Ctrl+K)" aria-label="Carian Pantas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn has-indicator" id="headerPendingBtn" title="Semak Permohonan Menunggu" aria-label="Permohonan Menunggu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span class="icon-badge" id="headerPendingBadge">0</span>
+          </button>
+
+          <button type="button" class="role-toggle-pill" id="roleToggleBtn" title="Tukar Mod Paparan">
+            <span class="role-dot"></span>
+            <span id="roleToggleLabel">Mod Ketua Unit</span>
+          </button>
+
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-nav-bar" id="mobileNavBar">
+        <button type="button" class="mobile-nav-item is-active" data-nav="utama">Utama</button>
+        <button type="button" class="mobile-nav-item" data-nav="tempah">Tempah</button>
+        <button type="button" class="mobile-nav-item" data-nav="kalendar">Kalendar</button>
+        <button type="button" class="mobile-nav-item" data-nav="rekod">Rekod</button>
+        <button type="button" class="mobile-nav-item" data-nav="kelulusan">Kelulusan</button>
+      </div>
+
+      <!-- Main Workspace Views -->
+      <main class="main-content">
+        <!-- ==================== VIEW 1: UTAMA ==================== -->
+        <section class="view-section is-active" id="view-utama" aria-label="Paparan Utama">
+          <!-- Hero Section (Professional Executive Layout) -->
+          <div class="hero-stage">
+            <div class="hero-left">
+              <div class="eyebrow-tag">
+                <span class="eyebrow-dot"></span>
+                HOSPITAL BALING • UNIT FARMASI PESAKIT LUAR
+              </div>
+
+              <h1 class="hero-title">
+                Rekod Cuti<br />
+                <span class="serif-italic-accent">Sistematik</span>
+              </h1>
+
+              <div class="hero-spec-pills" aria-label="Ringkasan Sistem Unit">
+                <span class="spec-pill">Minggu Kerja: Ahad–Khamis</span>
+                <span class="spec-pill">Gred SSPA (UF / U / H)</span>
+                <span class="spec-pill">Had 4 Pergerakan / Hari</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-dark btn-pill btn-lg" data-nav="tempah">
+                  <span>Tempah Cuti Sekarang</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-pill btn-lg" data-nav="kalendar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  <span>Semak Kalendar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Executive Unit Control Panel -->
+            <div class="hero-right">
+              <div class="hero-control-card">
+                <div class="hero-control-head">
+                  <div>
+                    <span class="eyebrow-tag small" id="heroTodayDateLabel">OPERASI HARI INI</span>
+                    <h2 class="hero-control-title">Ringkasan Liputan Kaunter OPD</h2>
+                  </div>
+                  <div class="hero-status-pill">
+                    <span class="badge-check" aria-hidden="true">✓</span>
+                    <div>
+                      <strong id="heroTodayBadgeTitle">Kaunter Terkawal</strong>
+                      <span id="heroTodayBadgeSub">Semakan masa nyata</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-kpi-trio">
+                  <div class="hero-kpi-box">
+                    <span>Staff Aktif Unit</span>
+                    <strong id="heroActiveStaffCount">21</strong>
+                  </div>
+                  <div class="hero-kpi-box">
+                    <span>Liputan Kaunter</span>
+                    <strong id="heroCoverageRate">100%</strong>
+                  </div>
+                  <div class="hero-kpi-box">
+                    <span>Menunggu Kelulusan</span>
+                    <strong id="heroPendingCount">0</strong>
+                  </div>
+                </div>
+
+                <div class="hero-quota-grid" id="heroQuotaGrid">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+
+                <div class="hero-control-foot">
+                  <span class="hero-file-chip" id="heroLinkedFileChip">Rekod_Pergerakan_Staff_OPD_2027 (4).xlsx</span>
+                  <button type="button" class="link-subtle" data-nav="kelulusan">Peti Ketua Unit →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Pilih Jenis Cuti (4 Editorial Category Cards) -->
+          <div class="section-block">
+            <div class="section-header-row">
+              <div>
+                <h2 class="section-heading">
+                  Tempah Mengikut <span class="serif-italic-accent">Kategori</span>
+                </h2>
+              </div>
+              <button type="button" class="text-link-arrow" data-nav="rekod">
+                Lihat Semua Baki Staff <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="category-grid" id="categoryQuickGrid">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Section: Statistik & Graf Cuti Interaktif -->
+          <div class="section-block" id="homeAnalyticsSection">
+            <div class="section-header-row">
+              <div>
+                <span class="eyebrow-tag small">ANALITIK PERGERAKAN UNIT</span>
+                <h2 class="section-heading">
+                  Statistik &amp; Graf <span class="serif-italic-accent">Cuti Unit</span>
+                </h2>
+              </div>
+              <div class="toolbar-right">
+                <div class="filter-pills" id="chartYearPills">
+                  <button type="button" class="filter-pill is-active" data-chart-year="2027">2027</button>
+                  <button type="button" class="filter-pill" data-chart-year="2026">2026</button>
+                  <button type="button" class="filter-pill" data-chart-year="ALL">Semua</button>
+                </div>
+                <select id="chartRoleFilter" class="field-control compact" aria-label="Tapis Kumpulan Graf">
+                  <option value="ALL">Semua Kumpulan</option>
+                  <option value="PF">Pegawai Farmasi (PF)</option>
+                  <option value="PPF">Pen. Pegawai Farmasi (PPF)</option>
+                  <option value="SOKONGAN">Staf Sokongan (SS)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="kpi-row-4" id="analyticsKpiRow"></div>
+
+            <div class="analytics-grid-2">
+              <div class="editorial-card chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <h3>Trend Bulanan Cuti &amp; Pergerakan (Jan–Dis)</h3>
+                    <span class="muted-meta">Sentuh bar untuk perincian atau klik bulan untuk terus buka Kalendar.</span>
+                  </div>
+                  <div class="chart-legend-inline">
+                    <span><i class="dot" style="background:#d95a1b"></i>CR / EL</span>
+                    <span><i class="dot" style="background:#266b4e"></i>MC</span>
+                    <span><i class="dot" style="background:#b87314"></i>Gantian / DO</span>
+                    <span><i class="dot" style="background:#4d463f"></i>CTR / Khas</span>
+                  </div>
+                </div>
+                <div class="chart-stage" id="monthlyBarChartWrap">
+                  <div class="chart-tooltip" id="monthlyChartTooltip" aria-hidden="true"></div>
+                  <div id="monthlyBarChartSvg"></div>
+                </div>
+              </div>
+
+              <div class="editorial-card chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <h3>Pecahan Jenis Cuti &amp; Kumpulan</h3>
+                    <span class="muted-meta">Agihan hari mengikut kategori cuti dan beban unit.</span>
+                  </div>
+                </div>
+                <div class="donut-layout" id="leaveDonutContainer"></div>
+                <div class="panel-mini-divider"></div>
+                <div class="subpanel-title">Perbandingan Mengikut Kumpulan Staf</div>
+                <div class="group-bars-list" id="groupStatsBars"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact 2-Column Daily Activity Panel -->
+          <div class="home-activity-grid">
+            <div class="editorial-card">
+              <div class="panel-mini-header">
+                <span>Staff Bercuti Hari Ini</span>
+                <span class="pill-tag" id="todayOffCountPill">0 Orang</span>
+              </div>
+              <div class="today-off-list" id="todayOffList"></div>
+            </div>
+
+            <div class="editorial-card">
+              <div class="panel-mini-header">
+                <span>Permohonan Terkini</span>
+                <button type="button" class="link-subtle" data-nav="kelulusan">Semua →</button>
+              </div>
+              <div class="upcoming-mini-list" id="homeRecentRequests"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: TEMPAH CUTI ==================== -->
+        <section class="view-section" id="view-tempah" aria-label="Tempahan Cuti">
+          <div class="view-intro-bar">
+            <div>
+              <span class="eyebrow-tag small">BORANG PERMOHONAN DIGITAL</span>
+              <h1 class="view-title">Tempah &amp; Hantar kepada <span class="serif-italic-accent">Ketua Unit</span></h1>
+              <p class="view-subtitle">
+                Pilih nama anda, semak baki &amp; kuota kaunter secara masa nyata, dan hantar permohonan terus ke peti kelulusan Ketua Unit.
+              </p>
+            </div>
+            <div class="intro-actions">
+              <button type="button" class="btn btn-outline btn-pill" id="resetBookingFormBtn">
+                Set Semula Borang
+              </button>
+            </div>
+          </div>
+
+          <div class="booking-layout">
+            <!-- Left: Booking Form -->
+            <form class="editorial-card form-card" id="leaveBookingForm" novalidate>
+              <div class="form-section-title">1. Maklumat Pemohon, Ketua Unit &amp; Pengganti</div>
+
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="bookStaffId" class="field-label">Nama Staff Farmasi <span class="req">*</span></label>
+                  <select id="bookStaffId" class="field-control" required></select>
+                </div>
+
+                <div class="field-group">
+                  <label for="bookApproverId" class="field-label">Hantar Kepada (Ketua Unit) <span class="req">*</span></label>
+                  <select id="bookApproverId" class="field-control"></select>
+                  <span class="field-hint">Pegawai penyemak yang menerima permohonan.</span>
+                </div>
+
+                <div class="field-group">
+                  <label for="bookCoveringId" class="field-label">Pengganti Tugas / Liputan Kaunter</label>
+                  <select id="bookCoveringId" class="field-control"></select>
+                  <span class="field-hint" id="coveringHint">Cadangan staff bertugas pada tarikh tersebut.</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Jenis Cuti &amp; Kod Pergerakan OPD <span class="req">*</span></label>
+                <div class="leave-type-pills" id="bookLeaveTypePills">
+                  <!-- Populated dynamically -->
+                </div>
+                <input type="hidden" id="bookLeaveType" value="CR" />
+              </div>
+
+              <div class="field-group">
+                <label for="bookOpdCode" class="field-label">Kod Pergerakan Spesifik (Mengikut Panduan Excel OPD 2027)</label>
+                <select id="bookOpdCode" class="field-control"></select>
+                <span class="field-hint">Pilih kod terperinci seperti CR, CTR, DO, PCO, K (Kursus), WMTAC, DMTAC, HMR atau LC.</span>
+              </div>
+
+              <div class="form-section-title">2. Tempoh &amp; Tarikh Cuti</div>
+
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label for="bookDurationMode" class="field-label">Mod Tempoh</label>
+                  <select id="bookDurationMode" class="field-control">
+                    <option value="FULL">Sepenuh Hari</option>
+                    <option value="HALF_AM">Separuh Hari (Pagi)</option>
+                    <option value="HALF_PM">Separuh Hari (Petang)</option>
+                    <option value="HOURS">Time-Off (Jam)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="bookStartDate" class="field-label">Tarikh Mula <span class="req">*</span></label>
+                  <input type="date" id="bookStartDate" class="field-control" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="bookEndDate" class="field-label">Tarikh Tamat <span class="req">*</span></label>
+                  <input type="date" id="bookEndDate" class="field-control" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2" id="extraConditionalRow">
+                <div class="field-group is-hidden" id="hoursCountGroup">
+                  <label for="bookHoursCount" class="field-label">Bilangan Jam Time-Off</label>
+                  <select id="bookHoursCount" class="field-control">
+                    <option value="1">1 Jam (0.13 hari)</option>
+                    <option value="2" selected>2 Jam (0.25 hari)</option>
+                    <option value="3">3 Jam (0.38 hari)</option>
+                    <option value="4">4 Jam (0.50 hari)</option>
+                  </select>
+                </div>
+
+                <div class="field-group is-hidden" id="mcNumberGroup">
+                  <label for="bookMcNumber" class="field-label">No. Siri Sijil Sakit (MC)</label>
+                  <input type="text" id="bookMcNumber" class="field-control" placeholder="Contoh: KKM-BLG-2026-5012" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="bookReason" class="field-label">Sebab / Catatan Permohonan <span class="req">*</span></label>
+                <textarea
+                  id="bookReason"
+                  class="field-control field-textarea"
+                  rows="3"
+                  placeholder="Contoh: Urusan keluarga, menghadiri temujanji perubatan, atau penebusan cuti gantian..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-footer-bar">
+                <div class="auto-approve-toggle" id="instantApproveWrapper">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="bookAutoApprove" />
+                    <span>Luluskan terus dalam rekod (Ketua Unit)</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-dark btn-pill btn-lg" id="submitBookingBtn">
+                  <span id="submitBookingBtnLabel">Hantar Permohonan kepada Ketua Unit</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Right: Real-Time Calculation & Quota Guard -->
+            <aside class="booking-preview-col">
+              <div class="editorial-card preview-card">
+                <div class="preview-header">
+                  <div>
+                    <span class="eyebrow-tag small">SEMAKAN MASA NYATA</span>
+                    <h3 class="card-title" id="previewStaffName">Pilih Staff</h3>
+                    <span class="muted-meta" id="previewStaffMeta">—</span>
+                  </div>
+                  <div class="days-counter-badge">
+                    <strong id="previewEffectiveDays">0</strong>
+                    <span>Hari Dikira</span>
+                  </div>
+                </div>
+
+                <!-- Balance Impact Meter -->
+                <div class="balance-impact-box" id="previewBalanceBox">
+                  <div class="impact-row">
+                    <span>Baki Semasa</span>
+                    <strong id="previewCurrentBal">—</strong>
+                  </div>
+                  <div class="impact-row">
+                    <span>Tolakan Permohonan Ini</span>
+                    <strong id="previewDeductVal">0 hari</strong>
+                  </div>
+                  <div class="impact-divider"></div>
+                  <div class="impact-row highlight">
+                    <span>Anggaran Baki Selepas</span>
+                    <strong id="previewAfterBal">—</strong>
+                  </div>
+                </div>
+
+                <!-- Validation Alerts -->
+                <div class="alert-stack" id="previewValidationAlerts"></div>
+
+                <!-- Breakdown of Dates -->
+                <div class="subpanel-block">
+                  <div class="subpanel-title">Perincian Hari &amp; Kuota Kaunter</div>
+                  <div class="date-breakdown-list" id="previewDateBreakdown">
+                    <div class="empty-mini">Pilih julat tarikh untuk menyemak hari bekerja Kedah &amp; kuota kaunter.</div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Live Staff Submission Tracker -->
+          <div class="editorial-card mt-24" id="staffSubmissionTrackerCard">
+            <div class="table-card-header" style="padding:0 0 16px;margin-bottom:16px">
+              <div>
+                <h3>Status Permohonan Dihantar kepada Ketua Unit</h3>
+                <span class="muted-meta" id="trackerSubtitle">Jejak permohonan terkini staf yang dipilih dan salin notifikasi untuk Ketua Unit.</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-pill btn-sm" data-nav="kelulusan">
+                Buka Peti Kelulusan Ketua Unit →
+              </button>
+            </div>
+            <div id="staffSubmissionTrackerList"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: KALENDAR ==================== -->
+        <section class="view-section" id="view-kalendar" aria-label="Kalendar Cuti">
+          <div class="view-intro-bar">
+            <div>
+              <span class="eyebrow-tag small">MATRIKS KEHADIRAN &amp; CUTI UNIT</span>
+              <h1 class="view-title">Kalendar <span class="serif-italic-accent">Bulanan</span></h1>
+              <p class="view-subtitle">
+                Susunan minggu Negeri Kedah (Ahad–Khamis bekerja, Jumaat–Sabtu rehat mingguan). Klik mana-mana tarikh untuk perincian.
+              </p>
+            </div>
+
+            <div class="calendar-controls-bar">
+              <div class="month-switcher">
+                <button type="button" class="icon-btn" id="calPrevMonthBtn" aria-label="Bulan Sebelum">←</button>
+                <strong class="month-title-label" id="calMonthYearLabel">Disember 2026</strong>
+                <button type="button" class="icon-btn" id="calNextMonthBtn" aria-label="Bulan Seterusnya">→</button>
+              </div>
+              <button type="button" class="btn btn-outline btn-pill" id="calTodayBtn">Hari Ini</button>
+              <button type="button" class="btn btn-dark btn-pill" id="calJan2027Btn">Jan 2027</button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="toolbar-card">
+            <div class="filter-pills" id="calRoleFilterPills">
+              <button type="button" class="filter-pill is-active" data-cal-role="ALL">Semua Kumpulan</button>
+              <button type="button" class="filter-pill" data-cal-role="PF">Pegawai Farmasi (UF)</button>
+              <button type="button" class="filter-pill" data-cal-role="PPF">Penolong Pegawai Farmasi (U)</button>
+              <button type="button" class="filter-pill" data-cal-role="SOKONGAN">Staf Sokongan</button>
+            </div>
+
+            <div class="calendar-legend">
+              <label class="checkbox-label compact">
+                <input type="checkbox" id="calIncludePending" checked />
+                <span>Papar status Menunggu</span>
+              </label>
+              <span class="legend-item"><i class="dot dot-ok"></i>Kuota Selamat</span>
+              <span class="legend-item"><i class="dot dot-warn"></i>Hampir / Penuh</span>
+              <span class="legend-item"><i class="dot dot-hol"></i>Cuti Umum Kedah</span>
+            </div>
+          </div>
+
+          <div class="calendar-workspace">
+            <!-- Calendar Grid -->
+            <div class="editorial-card calendar-board-card">
+              <div class="calendar-weekdays" id="calWeekdaysHeader"></div>
+              <div class="calendar-grid" id="calGridContainer"></div>
+            </div>
+
+            <!-- Selected Date Inspector -->
+            <aside class="editorial-card day-inspector-card" id="dayInspectorPanel">
+              <div class="inspector-header">
+                <div>
+                  <span class="eyebrow-tag small">PERINCIAN TARIKH</span>
+                  <h3 class="card-title" id="inspectorDateTitle">—</h3>
+                  <span class="muted-meta" id="inspectorDateTag">—</span>
+                </div>
+              </div>
+
+              <div class="inspector-quota-bars" id="inspectorQuotaBars"></div>
+
+              <div class="subpanel-block">
+                <div class="subpanel-title">Senarai Staff Bercuti</div>
+                <div class="inspector-leave-list" id="inspectorLeaveList"></div>
+              </div>
+
+              <div class="inspector-footer">
+                <button type="button" class="btn btn-dark btn-pill btn-full" id="bookOnSelectedDateBtn">
+                  <span>+ Tempah Cuti pada Tarikh Ini</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: REKOD STAFF ==================== -->
+        <section class="view-section" id="view-rekod" aria-label="Rekod Cuti Staff">
+          <div class="view-intro-bar">
+            <div>
+              <span class="eyebrow-tag small">DIREKTORI &amp; BAKI TAHUNAN</span>
+              <h1 class="view-title">Rekod Cuti <span class="serif-italic-accent">Staff</span></h1>
+              <p class="view-subtitle">
+                Semak kelayakan tahunan, cuti telah diambil, permohonan dalam proses serta baki terkini setiap anggota unit.
+              </p>
+            </div>
+            <div class="intro-actions">
+              <button type="button" class="btn btn-outline btn-pill" id="exportBalancesCsvBtn">
+                Muat Turun CSV Baki
+              </button>
+              <button type="button" class="btn btn-dark btn-pill" data-nav="tempah">
+                + Tempah Cuti
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="kpi-row-4" id="ledgerSummaryCards"></div>
+
+          <!-- Search & Filter Toolbar -->
+          <div class="toolbar-card">
+            <div class="search-inline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="text"
+                id="ledgerSearchInput"
+                class="search-inline-input"
+                placeholder="Cari nama staff, gred SSPA (UF9/U5), atau stesen kaunter..."
+              />
+            </div>
+
+            <div class="toolbar-right">
+              <select id="ledgerRoleFilter" class="field-control compact">
+                <option value="ALL">Semua Kumpulan</option>
+                <option value="PF">Pegawai Farmasi (UF)</option>
+                <option value="PPF">Penolong Pegawai Farmasi (U)</option>
+                <option value="SOKONGAN">Staf Sokongan (H / N)</option>
+              </select>
+
+              <select id="ledgerSortSelect" class="field-control compact">
+                <option value="NAME">Susun: Nama (A–Z)</option>
+                <option value="BAL_DESC">Susun: Baki CR Tertinggi</option>
+                <option value="BAL_ASC">Susun: Baki CR Terendah</option>
+                <option value="TAKEN_DESC">Susun: Paling Banyak Diambil</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Staff Ledger Table -->
+          <div class="editorial-card table-card">
+            <div class="table-responsive">
+              <table class="data-table" id="staffLedgerTable">
+                <thead>
+                  <tr>
+                    <th>Anggota Farmasi</th>
+                    <th>Gred &amp; Stesen</th>
+                    <th class="num">Kelayakan CR</th>
+                    <th class="num">Diambil</th>
+                    <th class="num">Menunggu</th>
+                    <th>Baki CR Semasa</th>
+                    <th class="num">Gantian / MC</th>
+                    <th class="right">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="staffLedgerBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: KELULUSAN & TETAPAN ==================== -->
+        <section class="view-section" id="view-kelulusan" aria-label="Kelulusan dan Tetapan">
+          <div class="view-intro-bar">
+            <div>
+              <span class="eyebrow-tag small">PUSAT KAWALAN KETUA UNIT</span>
+              <h1 class="view-title">Kelulusan &amp; <span class="serif-italic-accent">Tetapan</span></h1>
+              <p class="view-subtitle">
+                Luluskan permohonan cuti, urus senarai staff FPL Baling, laras had kuota harian serta eksport rekod sandaran.
+              </p>
+            </div>
+          </div>
+
+          <!-- Admin Sub-Tabs -->
+          <div class="subtabs-bar" id="adminSubtabs">
+            <button type="button" class="subtab-btn is-active" data-admintab="queue">
+              Semakan Permohonan <span class="pill-count" id="adminQueueCount">0</span>
+            </button>
+            <button type="button" class="subtab-btn" data-admintab="staff">
+              Pengurusan Staff
+            </button>
+            <button type="button" class="subtab-btn" data-admintab="rules">
+              Kuota &amp; Kalendar Kedah
+            </button>
+            <button type="button" class="subtab-btn" data-admintab="backup">
+              Laporan &amp; Sandaran
+            </button>
+          </div>
+
+          <!-- Tab 1: Queue & All History -->
+          <div class="admin-panel is-active" id="admintab-queue">
+            <div class="section-subhead">
+              <h3>Permohonan Menunggu Kelulusan</h3>
+              <span class="muted-meta" id="pendingQueueSubtitle">Semak impak kuota sebelum meluluskan permohonan.</span>
+            </div>
+            <div class="pending-cards-grid" id="pendingQueueContainer"></div>
+
+            <div class="editorial-card table-card mt-24">
+              <div class="table-card-header">
+                <div>
+                  <h3>Semua Sejarah Permohonan</h3>
+                  <span class="muted-meta">Rekod keseluruhan permohonan yang diluluskan, menunggu, ditolak atau dibatalkan.</span>
+                </div>
+                <div class="toolbar-right">
+                  <input type="text" id="historySearchInput" class="field-control compact" placeholder="Cari rujukan / nama..." />
+                  <select id="historyStatusFilter" class="field-control compact">
+                    <option value="ALL">Semua Status</option>
+                    <option value="APPROVED">Diluluskan</option>
+                    <option value="PENDING">Menunggu</option>
+                    <option value="REJECTED">Ditolak</option>
+                    <option value="CANCELLED">Dibatalkan</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Rujukan</th>
+                      <th>Nama Staff</th>
+                      <th>Jenis</th>
+                      <th>Tarikh Cuti</th>
+                      <th class="num">Hari</th>
+                      <th>Pengganti</th>
+                      <th>Status</th>
+                      <th class="right">Tindakan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allRequestsHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Staff CRUD -->
+          <div class="admin-panel" id="admintab-staff">
+            <div class="editorial-card">
+              <div class="table-card-header">
+                <div>
+                  <h3>Senarai Anggota Farmasi Pesakit Luar</h3>
+                  <span class="muted-meta">Tambah, kemas kini kelayakan CR, atau tambah kredit Cuti Gantian staff.</span>
+                </div>
+                <button type="button" class="btn btn-dark btn-pill" id="openAddStaffModalBtn">
+                  + Tambah Staff Baharu
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>No. Pekerja</th>
+                      <th>Nama Penuh</th>
+                      <th>Kumpulan</th>
+                      <th>Gred SSPA</th>
+                      <th>Stesen / Kaunter</th>
+                      <th class="num">CR + Bawa</th>
+                      <th class="num">Gantian</th>
+                      <th class="right">Urus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminStaffTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Quota Rules & Holidays -->
+          <div class="admin-panel" id="admintab-rules">
+            <div class="rules-grid-2">
+              <form class="editorial-card" id="quotaSettingsForm">
+                <h3>Polisi Kuota Kaunter &amp; Minggu Bekerja</h3>
+                <p class="muted-meta mb-16">Tetapkan jumlah maksimum anggota yang dibenarkan bercuti serentak setiap hari bekerja.</p>
+
+                <div class="form-grid-3">
+                  <div class="field-group">
+                    <label for="setMaxPF" class="field-label">Maks. Pegawai Farmasi</label>
+                    <input type="number" min="1" max="20" id="setMaxPF" class="field-control" />
+                  </div>
+                  <div class="field-group">
+                    <label for="setMaxPPF" class="field-label">Maks. Pen. Pegawai Farmasi</label>
+                    <input type="number" min="1" max="20" id="setMaxPPF" class="field-control" />
+                  </div>
+                  <div class="field-group">
+                    <label for="setMaxSokongan" class="field-label">Maks. Staf Sokongan</label>
+                    <input type="number" min="1" max="20" id="setMaxSokongan" class="field-control" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="setWeekendPattern" class="field-label">Corak Hari Rehat Mingguan</label>
+                    <select id="setWeekendPattern" class="field-control">
+                      <option value="KEDAH">Negeri Kedah (Rehat Jumaat &amp; Sabtu)</option>
+                      <option value="STANDARD">Minggu Standard (Rehat Sabtu &amp; Ahad)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="setQuotaPolicy" class="field-label">Tindakan Bila Melebihi Kuota</label>
+                    <select id="setQuotaPolicy" class="field-control">
+                      <option value="WARN">Papar Amaran (Benarkan hantar untuk semakan)</option>
+                      <option value="BLOCK">Sekat Tempahan Secara Automatik</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-footer-bar">
+                  <span></span>
+                  <button type="submit" class="btn btn-dark btn-pill">Simpan Tetapan Kuota</button>
+                </div>
+              </form>
+
+              <div class="editorial-card">
+                <h3>Kalendar Hari Kelepasan Am Kedah (2026–2027)</h3>
+                <p class="muted-meta mb-16">Tarikh cuti umum di bawah tidak akan ditolak daripada baki cuti staff.</p>
+
+                <form class="inline-holiday-form" id="addHolidayForm">
+                  <input type="date" id="holDateInput" class="field-control" required />
+                  <input type="text" id="holNameInput" class="field-control" placeholder="Nama Cuti Umum / Gantian" required />
+                  <select id="holTypeInput" class="field-control compact">
+                    <option value="Negeri">Negeri</option>
+                    <option value="Kebangsaan">Kebangsaan</option>
+                    <option value="Gantian">Gantian</option>
+                  </select>
+                  <button type="submit" class="btn btn-dark btn-pill">+ Tambah</button>
+                </form>
+
+                <div class="holiday-list-scroll" id="holidaysListContainer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Export & Backup -->
+          <div class="admin-panel" id="admintab-backup">
+            <div class="editorial-card mb-16" style="margin-bottom:20px">
+              <div class="table-card-header" style="padding:0 0 16px;margin-bottom:16px">
+                <div>
+                  <h3>Fail Terpaut Folder Laman Web — Rekod Pergerakan Staf OPD 2027</h3>
+                  <span class="muted-meta" id="localExcelStatusLabel">Fail terpaut: Rekod_Pergerakan_Staff_OPD_2027 (4).xlsx (24 staf • JAN–DEC 2027)</span>
+                </div>
+                <span class="status-pill approved" id="localExcelPill">Fail Folder Terpaut</span>
+              </div>
+
+              <div class="toolbar-right" style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border-subtle)">
+                <button type="button" class="btn btn-dark btn-pill" id="syncLocalExcelBtn">
+                  ↻ Segerak Terus dari Fail Folder (.xlsx)
+                </button>
+                <label class="btn btn-outline btn-pill file-upload-btn">
+                  <span>Muat Naik Fail Excel (.xlsx) / CSV Baharu</span>
+                  <input type="file" id="importWorkbookFileInput" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden />
+                </label>
+                <button type="button" class="btn btn-outline btn-pill" id="downloadTemplateCsvBtn">Templat CSV 2027</button>
+              </div>
+
+              <div class="table-card-header" style="padding:0 0 12px;margin-bottom:12px;border-bottom:none">
+                <div>
+                  <h4 style="margin:0 0 3px">Pautan Tambahan Google Drive / Google Sheets (Pilihan)</h4>
+                  <span class="muted-meta" id="driveSyncStatusLabel">Belum dipautkan. Masukkan pautan Google Drive / Google Sheets jika berkongsi dari awan.</span>
+                </div>
+                <span class="status-pill neutral" id="driveLinkedPill">Belum Dipaut</span>
+              </div>
+
+              <form id="driveLinkForm" class="form-grid-2">
+                <div class="field-group">
+                  <label for="driveFileUrlInput" class="field-label">Pautan Fail Google Drive / Google Sheets (atau File ID)</label>
+                  <input
+                    type="text"
+                    id="driveFileUrlInput"
+                    class="field-control"
+                    placeholder="https://docs.google.com/spreadsheets/d/... atau https://drive.google.com/file/d/..."
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="driveFileLabelInput" class="field-label">Label Rekod</label>
+                  <input
+                    type="text"
+                    id="driveFileLabelInput"
+                    class="field-control"
+                    placeholder="Rekod_Pergerakan_Staff_OPD_2027 (4).xlsx"
+                  />
+                </div>
+                <div class="toolbar-right" style="grid-column:1 / -1">
+                  <button type="submit" class="btn btn-outline btn-pill">Simpan Pautan Drive</button>
+                  <button type="button" class="btn btn-outline btn-pill" id="openDriveFileBtn">Buka di Google Drive ↗</button>
+                  <button type="button" class="btn btn-outline btn-pill" id="syncGoogleSheetBtn">Tarik Data Google Sheets</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="backup-grid">
+              <div class="editorial-card">
+                <h3>Eksport Laporan CSV (Microsoft Excel)</h3>
+                <p class="muted-meta mb-16">
+                  Muat turun fail jadual lengkap berformat UTF-8 untuk rekod fail unit atau rujukan pengurusan Farmasi Hospital Baling.
+                </p>
+                <div class="stack-actions">
+                  <button type="button" class="btn btn-dark btn-pill" id="exportRequestsCsvBtn">
+                    Muat Turun Rekod Permohonan (CSV) →
+                  </button>
+                  <button type="button" class="btn btn-outline btn-pill" id="exportBalancesCsvBtn2">
+                    Muat Turun Baki Tahunan Staff (CSV) →
+                  </button>
+                </div>
+              </div>
+
+              <div class="editorial-card">
+                <h3>Sandaran Penuh &amp; Pulih Data (JSON)</h3>
+                <p class="muted-meta mb-16">
+                  Data disimpan secara automatik dalam pelayar ini. Gunakan sandaran JSON untuk memindahkan rekod ke komputer lain di kaunter farmasi.
+                </p>
+                <div class="stack-actions">
+                  <button type="button" class="btn btn-outline btn-pill" id="exportJsonBtn">
+                    Eksport Sandaran Penuh (.json)
+                  </button>
+                  <label class="btn btn-outline btn-pill file-upload-btn">
+                    <span>Import / Pulih Fail (.json)</span>
+                    <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+                  </label>
+                  <button type="button" class="btn btn-danger-soft btn-pill" id="resetDemoDataBtn">
+                    Set Semula Data Contoh Asal
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Editorial Footer -->
+      <footer class="site-footer">
+        <div class="footer-left">
+          <strong>Farmasi Pesakit Luar • Hospital Baling</strong>
+          <span>Sistem Rekod &amp; Tempahan Cuti Staff • Negeri Kedah Darul Aman</span>
+        </div>
+        <div class="footer-right">
+          <span id="footerStorageStatus">Storan Tempatan Aktif</span>
+          <span class="footer-sep">•</span>
+          <span>Minggu Kerja: Ahad–Khamis</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+
+  <!-- Staff Profile & Leave Statement Drawer -->
+  <div class="modal-backdrop" id="staffDrawerBackdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerStaffName">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow-tag small" id="drawerEmpNo">HB-FPL-000</span>
+          <h2 id="drawerStaffName">Nama Staff</h2>
+          <span class="muted-meta" id="drawerStaffMeta">—</span>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="staffDrawerBackdrop" aria-label="Tutup">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerStaffBody"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Staff Modal -->
+  <div class="modal-backdrop" id="staffFormModalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="staffModalTitle">
+      <div class="modal-header">
+        <h3 id="staffModalTitle">Tambah Staff Baharu</h3>
+        <button type="button" class="icon-btn" data-close-modal="staffFormModalBackdrop" aria-label="Tutup">✕</button>
+      </div>
+      <form id="staffCrudForm" class="modal-form">
+        <input type="hidden" id="crudStaffId" />
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="crudEmpNo" class="field-label">No. Pekerja / Kod Unit <span class="req">*</span></label>
+            <input type="text" id="crudEmpNo" class="field-control" placeholder="Contoh: HB-FPL-018" required />
+          </div>
+          <div class="field-group">
+            <label for="crudShortName" class="field-label">Nama Ringkas (Paparan Kalendar) <span class="req">*</span></label>
+            <input type="text" id="crudShortName" class="field-control" placeholder="Contoh: En. Harith" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="crudFullName" class="field-label">Nama Penuh Rasmi <span class="req">*</span></label>
+          <input type="text" id="crudFullName" class="field-control" placeholder="Contoh: Harith Iskandar bin Rahman" required />
+        </div>
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="crudRoleGroup" class="field-label">Kumpulan</label>
+            <select id="crudRoleGroup" class="field-control">
+              <option value="PF">Pegawai Farmasi (UF)</option>
+              <option value="PPF">Pen. Pegawai Farmasi (U)</option>
+              <option value="SOKONGAN">Staf Sokongan (H/N)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="crudGrade" class="field-label">Gred SSPA</label>
+            <input type="text" id="crudGrade" class="field-control" placeholder="UF9 / U5 / H1" required />
+          </div>
+          <div class="field-group">
+            <label for="crudPhone" class="field-label">No. Telefon</label>
+            <input type="text" id="crudPhone" class="field-control" placeholder="01X-XXX XXXX" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="crudStation" class="field-label">Kaunter / Stesen Utama</label>
+          <select id="crudStation" class="field-control"></select>
+        </div>
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="crudCrEntitlement" class="field-label">Kelayakan CR Tahunan</label>
+            <input type="number" min="0" max="60" step="0.5" id="crudCrEntitlement" class="field-control" value="25" />
+          </div>
+          <div class="field-group">
+            <label for="crudCrCarryOver" class="field-label">Bawa Hadapan</label>
+            <input type="number" min="0" max="60" step="0.5" id="crudCrCarryOver" class="field-control" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="crudCgEarned" class="field-label">Kredit Cuti Gantian</label>
+            <input type="number" min="0" max="60" step="0.25" id="crudCgEarned" class="field-control" value="0" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-pill" data-close-modal="staffFormModalBackdrop">Batal</button>
+          <button type="submit" class="btn btn-dark btn-pill">Simpan Rekod Staff</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Printable Slip Modal -->
+  <div class="modal-backdrop" id="slipModalBackdrop" aria-hidden="true">
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="slipModalHeading">
+      <div class="modal-header no-print">
+        <h3 id="slipModalHeading">Slip Rekod Permohonan Cuti</h3>
+        <div class="toolbar-right">
+          <button type="button" class="btn btn-outline btn-pill btn-sm" id="copyKetuaUnitMsgBtn">Salin Mesej Ketua Unit</button>
+          <button type="button" class="btn btn-ok btn-pill btn-sm" id="whatsappKetuaUnitBtn">Hantar WhatsApp ↗</button>
+          <button type="button" class="btn btn-dark btn-pill btn-sm" id="printSlipBtn">Cetak / Simpan PDF</button>
+          <button type="button" class="icon-btn" data-close-modal="slipModalBackdrop" aria-label="Tutup">✕</button>
+        </div>
+      </div>
+      <div class="slip-paper" id="slipPrintableContent"></div>
+    </div>
+  </div>
+
+  <!-- Global Quick Search Modal -->
+  <div class="modal-backdrop" id="searchModalBackdrop" aria-hidden="true">
+    <div class="modal-card search-modal-card" role="dialog" aria-modal="true" aria-label="Carian Pantas">
+      <div class="search-modal-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="text"
+          id="globalSearchInput"
+          placeholder="Taip nama staff, gred (UF10/U5), atau no. rujukan (FPL-2026-...)..."
+        />
+        <button type="button" class="icon-btn" data-close-modal="searchModalBackdrop" aria-label="Tutup">Esc</button>
+      </div>
+      <div class="global-search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
